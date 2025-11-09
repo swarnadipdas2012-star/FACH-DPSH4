@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FACH | Create Account</title>
+  <style>
+    /* --- CHESSBOARD BACKGROUND --- */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      background-color: #000;
+      background-image: 
+        linear-gradient(45deg, #fff 25%, transparent 25%), 
+        linear-gradient(-45deg, #fff 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #fff 75%), 
+        linear-gradient(-45deg, transparent 75%, #fff 75%);
+      background-size: 120px 120px;
+      background-position: 0 0, 0 60px, 60px -60px, -60px 0px;
+      overflow: hidden;
+    }
+
+    /* --- FLOATING CHESS PIECES --- */
+    .chess-piece {
+      position: absolute;
+      font-size: 55px;
+      opacity: 0.15;
+      animation: float 8s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* --- SIGNUP CARD --- */
+    .signup-container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 25px;
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.6);
+      padding: 45px;
+      width: 380px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 10;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .signup-container:hover {
+      transform: scale(1.02);
+      transition: 0.3s;
+    }
+
+    h1 {
+      font-size: 26px;
+      color: #111;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    h2 {
+      color: #333;
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 25px;
+    }
+
+    .chess-icon {
+      font-size: 40px;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    input {
+      display: block;
+      margin: 12px auto;
+      padding: 12px;
+      width: 85%;
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #111;
+      box-shadow: 0 0 8px #111;
+      outline: none;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      background-color: #111;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #333;
+      transform: scale(1.05);
+    }
+
+    #msg {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    a {
+      color: #111;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating chess pieces -->
+  <div class="chess-piece" style="top: 8%; left: 10%;">♔</div>
+  <div class="chess-piece" style="top: 25%; right: 15%;">♕</div>
+  <div class="chess-piece" style="bottom: 20%; left: 20%;">♖</div>
+  <div class="chess-piece" style="bottom: 10%; right: 10%;">♘</div>
+  <div class="chess-piece" style="top: 45%; left: 50%;">♙</div>
+
+  <!-- Signup box -->
+  <div class="signup-container">
+    <div class="chess-icon">♚</div>
+    <h1>FACH</h1>
+    <h2>Federal Association of Chess Howrah</h2>
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="createAccount()">Create Account</button>
+    <p id="msg"></p>
+    <p>Already a member? <a href="login.html">Login here</a></p>
+  </div>
+
+  <script>
+    function createAccount() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const msg = document.getElementById("msg");
+
+      if (user === "" || pass === "") {
+        msg.style.color = "red";
+        msg.innerText = "⚠️ Please fill in all fields!";
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+
+      // Check if username already exists
+      if (users.find(u => u.username === user)) {
+        msg.style.color = "red";
+        msg.innerText = "❌ Username already exists!";
+        return;
+      }
+
+      users.push({ username: user, password: pass });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      msg.style.color = "green";
+      msg.innerText = "✅ Account created successfully! Redirecting...";
+
+      setTimeout(() => window.location.href = "login.html", 1500);
+    }
+  </script>
+
+</body>
+</html>
